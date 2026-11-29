@@ -2,6 +2,7 @@ Group Project.docx
 log.jsonl
 metrics.json
 log.txt
+metrics_summary.csv
 
 # Byte-compiled / optimized / DLL files
 __pycache__/
