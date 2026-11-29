@@ -5,8 +5,8 @@ AIRPORT_NAMES = {
     }
 
 BUCKETS = [
-            "Night (00-06)",
-            "Morning (06-12)",
-            "Afternoon (12-18)",
-            "Evening (18-24)"
+            "Night (00-05)",
+            "Morning (06-11)",
+            "Afternoon (12-17)",
+            "Evening (18-23)"
         ]
