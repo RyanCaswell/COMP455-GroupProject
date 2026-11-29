@@ -1,9 +1,9 @@
 Remove-Item metrics.json -ErrorAction SilentlyContinue
 
 # Create Log if needed
-if (-not (Test-Path log.txt)) {
+if (-not (Test-Path data/log.txt)) {
     Write-Host "`nLog file not found, generating..." -ForegroundColor Cyan
-    cmd /c "python ingester.py > log.txt"
+    cmd /c "python ingester.py > data/log.txt"
 }
 
 # $env:MAPPER_ENCODE = "True"
