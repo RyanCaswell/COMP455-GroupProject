@@ -61,6 +61,8 @@ $env:RUN_NAME = "pyspark"
 Write-Host "`n===== Running $env:RUN_NAME =====" -ForegroundColor Cyan
 python pyspark_mapreduce.py
 
+& .\run_hadoop.ps1
+
 # Clean up environment variable
 Remove-Item Env:RUN_NAME
 
