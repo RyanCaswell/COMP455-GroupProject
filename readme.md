@@ -39,3 +39,18 @@ Note: ```ingester.py``` must be run at least once to create the input for manual
 ### 4 Mapper, Reducer-side Join, Dictionary based Reducer
 
 ```splitter.py -mappers 4 --reducer-join --dict < data\log.txt```
+
+### Pyspark
+```python  pyspark_mapreduce.py```
+
+### Hadoop
+Refer to hadoopwsl/setup.txt for specifics to ensure Hadoop is installed correctly first
+```
+ hadoop jar $HOME/hadoop/share/hadoop/tools/lib/hadoop-streaming-3.5.0.jar \
+     -files mapper.py,reducer.py,tracker.py \
+     -mapper "/usr/bin/python3 mapper.py" \
+     -reducer "/usr/bin/python3 reducer.py" \
+     -cmdenv MAPPER_ENCODE=True \
+     -input /tmp/trips.csv \
+     -output /tmp/hadoop-out
+```
