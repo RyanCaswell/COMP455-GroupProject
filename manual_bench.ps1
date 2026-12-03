@@ -1,4 +1,5 @@
 Remove-Item metrics.json -ErrorAction SilentlyContinue
+Remove-Item metrics_summary.csv -ErrorAction SilentlyContinue
 
 # Check requirments
 $output = pip install --dryrun -r requirements.txt 2>&1 | Out-String
