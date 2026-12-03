@@ -1,4 +1,4 @@
-Remove-Item metrics.json -ErrorAction SilentlyContinue
+Remove-Item data\metrics.json -ErrorAction SilentlyContinue
 Remove-Item metrics_summary.csv -ErrorAction SilentlyContinue
 
 # Check requirments
