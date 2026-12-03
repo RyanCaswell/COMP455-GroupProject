@@ -14,9 +14,9 @@ if (-not (Test-Path data/log.txt)) {
 
 $env:MAPPER_ENCODE = "False"
 
-$env:RUN_NAME = "4 mappers - reducer encode - sort reduce"
+$env:RUN_NAME = "4 mappers - no combiner - reducer encode - dict reduce"
 Write-Host "`n===== Running $env:RUN_NAME =====" -ForegroundColor Cyan
-cmd /c "python splitter.py -m 4 < log.txt"
+cmd /c "python splitter.py -m 4 --dict --join reduce < log.txt"
 
 $env:RUN_NAME = "pyspark"
 Write-Host "`n===== Running $env:RUN_NAME =====" -ForegroundColor Cyan
