@@ -1,4 +1,5 @@
-Remove-Item metrics.json -ErrorAction SilentlyContinue
+Remove-Item data\metrics.json -ErrorAction SilentlyContinue
+Remove-Item metrics_summary.csv -ErrorAction SilentlyContinue
 
 # Check requirments
 $output = pip install --dryrun -r requirements.txt 2>&1 | Out-String
@@ -59,6 +60,7 @@ foreach ( $runLabel in "Run 1", "Run 2"  ) {
     }
 
     $runList += [PSCustomObject]@{
+        RunLabel = $runLabel
         Mappers = $n
         mapJoin = ( $mapJoin -eq 1 )
         combiner = ( $combiner -eq 1 )
@@ -68,10 +70,11 @@ foreach ( $runLabel in "Run 1", "Run 2"  ) {
 
 foreach ( $run in $runList ) {
     # Set Labels
+    $runLabel = $($run.RunLabel)
     $mapperLabel = "$($run.Mappers) mapper"
     $joinLabel = if ( $run.mapJoin ) { "map" } else { "reduce" }
     $combinerLabel = if ( $run.combiner ) { "combine" } else { "no combine" }
-    $reduceLabel = if ( $rin.sortReduce ) { "sort reduce" } else { "dict reduce"}
+    $reduceLabel = if ( $run.sortReduce ) { "sort reduce" } else { "dict reduce"}
 
     # Build and run
     $env:RUN_NAME = "$runLabel - $mapperLabel - $combinerLabel - $joinLabel side - $reduceLabel"
