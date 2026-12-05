@@ -20,11 +20,11 @@ if ( -not $env:VIRTUAL_ENV ) {
 
 
 # Check requirments
-$output = pip install --dryrun -r requirements.txt 2>&1 | Out-String
+$output = pip install --dry-run -r requirements.txt 2>&1 | Out-String
 
 if ( $output -match "Would install" ) {
     Write-Host "Installing missing packages..." -ForegroundColor Cyan
-    pip install -r requirements
+    pip install -r requirements.txt
 } else {
     Write-Host "Packages already found." -ForegroundColor Green
 }
